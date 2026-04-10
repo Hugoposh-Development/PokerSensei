@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poker Sensei — Texas Hold'em Trainer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0d0d1a; color: #fff; }
+
+  /* NAV */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; background: #0d0d1a; z-index: 100; }
+  .nav-logo { font-size: 18px; font-weight: 600; color: #d4a843; }
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; cursor: pointer; }
+  .nav-links a:hover { color: #fff; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero { text-align: center; padding: 80px 24px 60px; max-width: 600px; margin: 0 auto; }
+  .badge { display: inline-block; background: rgba(212,168,67,0.15); color: #d4a843; font-size: 12px; font-weight: 500; padding: 6px 16px; border-radius: 20px; margin-bottom: 24px; border: 1px solid rgba(212,168,67,0.3); }
+  .hero h1 { font-size: 42px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+  .hero h1 span { color: #d4a843; }
+  .hero p { font-size: 17px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 40px; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: #d4a843; color: #0d0d1a; padding: 16px 32px; border-radius: 14px; font-size: 16px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
+  .cta-btn:hover { background: #e0b854; }
+  .cta-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; }
+
+  /* FEATURES */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 720px; margin: 0 auto; padding: 0 24px 60px; }
+  .feat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; }
+  .feat-icon { font-size: 28px; margin-bottom: 12px; }
+  .feat h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .feat p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* LEVELS */
+  .levels-section { max-width: 720px; margin: 0 auto; padding: 0 24px 80px; }
+  .section-title { font-size: 22px; font-weight: 600; text-align: center; margin-bottom: 24px; }
+  .level-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .level-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .level-name { font-size: 14px; font-weight: 600; min-width: 85px; }
+  .level-desc { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+  /* SUPPORT PAGE */
+  .content-page { max-width: 640px; margin: 0 auto; padding: 60px 24px; }
+  .content-page h1 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+  .content-page .subtitle { color: rgba(255,255,255,0.5); font-size: 15px; margin-bottom: 40px; }
+  .support-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; margin-bottom: 20px; }
+  .support-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .support-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 16px; }
+  .support-card a { color: #d4a843; text-decoration: none; font-size: 14px; font-weight: 500; }
+  .faq-item { margin-bottom: 20px; }
+  .faq-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .faq-item p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* PRIVACY PAGE */
+  .privacy-content h2 { font-size: 18px; font-weight: 600; margin: 32px 0 10px; color: #d4a843; }
+  .privacy-content p { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 12px; }
+  .privacy-content ul { padding-left: 20px; margin-bottom: 12px; }
+  .privacy-content ul li { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.8; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 32px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+  footer a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 13px; margin: 0 12px; }
+  footer a:hover { color: #d4a843; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Poker Sensei</span>
+  <div class="nav-links">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('support')">Support</a>
+    <a onclick="showPage('privacy')">Privacy</a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="badge">FREE · iOS</div>
+    <h1>Master <span>Poker</span><br>Like a Pro</h1>
+    <p>Train with 500 real Texas Hold'em scenarios and AI opponents. From complete beginner to advanced tournament play.</p>
+    <a href="#" class="cta-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Download on App Store
+    </a>
+    <p class="cta-sub">Free · iOS 16.0+</p>
+  </div>
+
+  <div class="features">
+    <div class="feat">
+      <div class="feat-icon">🃏</div>
+      <h3>500 Scenarios</h3>
+      <p>Real poker situations across 5 skill levels. Fold, call, or raise — then see what pros do.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🤖</div>
+      <h3>Play vs AI</h3>
+      <p>Heads-up sit-and-go tournaments with escalating blinds and real stack management.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📈</div>
+      <h3>Track Progress</h3>
+      <p>Earn XP, build daily streaks, and level up from Beginner to Pro.</p>
+    </div>
+  </div>
+
+  <div class="levels-section">
+    <h2 class="section-title">5 skill levels</h2>
+    <div class="level-row">
+      <div class="level-dot" style="background:#4ade80"></div>
+      <span class="level-name">Beginner</span>
+      <span class="level-desc">Hand rankings, basic rules, preflop fundamentals</span>
+    </div>
+    <div class="level-row">
+      <div class="level-dot" style="background:#60a5fa"></div>
+      <span class="level-name">Rookie</span>
+      <span class="level-desc">Position play, starting hand selection</span>
+    </div>
+    <div class="level-row">
+      <div class="level-dot" style="background:#a78bfa"></div>
+      <span class="level-name">Regular</span>
+      <span class="level-desc">C-betting, pot odds, basic bluffing</span>
+    </div>
+    <div class="level-row">
+      <div class="level-dot" style="background:#fb923c"></div>
+      <span class="level-name">Grinder</span>
+      <span class="level-desc">Turn & river decisions, short stack play</span>
+    </div>
+    <div class="level-row">
+      <div class="level-dot" style="background:#f87171"></div>
+      <span class="level-name">Pro</span>
+      <span class="level-desc">Push/fold strategy, ICM basics</span>
+    </div>
+  </div>
+</div>
+
+<!-- SUPPORT PAGE -->
+<div id="support" class="page">
+  <div class="content-page">
+    <h1>Support</h1>
+    <p class="subtitle">We're here to help. Reach out anytime.</p>
+
+    <div class="support-card">
+      <h3>Contact Us</h3>
+      <p>Have a question, found a bug, or need help with the app? Send us an email and we'll get back to you within 24 hours.</p>
+      <a href="mailto:denblonden@gmail.com">denblonden@gmail.com</a>
+    </div>
+
+    <div class="support-card">
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-item">
+        <h4>Is Poker Sensei free?</h4>
+        <p>Yes, the app is free to download. It includes ads. A premium subscription to remove ads and unlock all content is available inside the app.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What poker variant does the app teach?</h4>
+        <p>Poker Sensei focuses exclusively on Texas Hold'em — the most popular poker format worldwide.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do I reset my progress?</h4>
+        <p>Go to Settings inside the app and tap "Reset Progress". This will clear all XP, streaks, and scenario history.</p>
+      </div>
+      <div class="faq-item">
+        <h4>The app crashed or isn't working</h4>
+        <p>Try restarting the app. If the issue persists, email us with your device model and iOS version and we'll investigate.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do I cancel my subscription?</h4>
+        <p>Open the Settings app on your iPhone → Apple ID → Subscriptions → Poker Sensei → Cancel Subscription.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY POLICY PAGE -->
+<div id="privacy" class="page">
+  <div class="content-page">
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Last updated: January 1, 2025</p>
+
+    <div class="privacy-content">
+      <p>Poker Sensei ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and share information when you use our iOS application.</p>
+
+      <h2>Information We Collect</h2>
+      <p>We collect minimal information necessary to operate the app:</p>
+      <ul>
+        <li>Game progress data (XP, levels completed, streaks) — stored locally on your device</li>
+        <li>Anonymous usage data collected by our advertising partner (IronSource/LevelPlay) for ad delivery</li>
+        <li>Device information (model, iOS version) for crash reporting purposes</li>
+      </ul>
+
+      <h2>Information We Do Not Collect</h2>
+      <ul>
+        <li>We do not collect your name, email, or any personal identifiers</li>
+        <li>We do not require account registration</li>
+        <li>We do not sell your data to third parties</li>
+      </ul>
+
+      <h2>Advertising</h2>
+      <p>Poker Sensei displays ads powered by IronSource/LevelPlay. These ads may use device identifiers (IDFA) to show relevant advertisements, subject to your device's tracking preferences. You can limit ad tracking in your iPhone Settings → Privacy & Security → Tracking.</p>
+
+      <h2>Data Storage</h2>
+      <p>All game progress (XP, scenarios completed, daily streaks) is stored locally on your device using Apple's standard storage mechanisms. We do not transmit this data to our servers.</p>
+
+      <h2>Children's Privacy</h2>
+      <p>Poker Sensei is rated 12+ and is not directed at children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information, please contact us.</p>
+
+      <h2>Third-Party Services</h2>
+      <p>The app uses IronSource/LevelPlay SDK for advertising. Their privacy policy is available at <a href="https://www.is.com/privacy-policy/" style="color:#d4a843">is.com/privacy-policy</a>.</p>
+
+      <h2>Your Rights</h2>
+      <p>You may request deletion of any data associated with your device by contacting us at denblonden@gmail.com. Since we store minimal data, this primarily applies to ad-related identifiers managed by our advertising partner.</p>
+
+      <h2>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated date. Continued use of the app after changes constitutes acceptance of the new policy.</p>
+
+      <h2>Contact</h2>
+      <p>If you have any questions about this Privacy Policy, please contact us at:<br>
+      <a href="mailto:denblonden@gmail.com" style="color:#d4a843">denblonden@gmail.com</a></p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Poker Sensei © 2025 Oleh Lytvynenko</p>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('support')">Support</a>
+  <a onclick="showPage('privacy')">Privacy Policy</a>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // Handle URL hash for direct links
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.getElementById(hash)) showPage(hash);
+</script>
+
+</body>
+</html>
